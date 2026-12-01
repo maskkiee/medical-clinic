@@ -6,7 +6,7 @@ import java.time.LocalDate;
 
 @Getter
 @ToString
-@RequiredArgsConstructor
+@Builder
 public class Patient {
     @NonNull
     private String email;
