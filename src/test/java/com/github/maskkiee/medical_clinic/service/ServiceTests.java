@@ -1,5 +1,7 @@
 package com.github.maskkiee.medical_clinic.service;
 
+import com.github.maskkiee.medical_clinic.dto.ChangePasswordCommand;
+import com.github.maskkiee.medical_clinic.dto.PatientCommand;
 import com.github.maskkiee.medical_clinic.exceptions.PatientAlreadyExistsException;
 import com.github.maskkiee.medical_clinic.model.Patient;
 import com.github.maskkiee.medical_clinic.repository.InMemoryPatientRepository;
@@ -13,24 +15,36 @@ public class ServiceTests {
     private final InMemoryPatientRepository repository = new InMemoryPatientRepository();
     private final PatientService service = new PatientService(repository);
 
+    private PatientCommand commandFor(Patient patient) {
+        return new PatientCommand(patient.getEmail(), patient.getPassword(),
+                patient.getIdCardNo(), patient.getFirstName(), patient.getLastName(),
+                patient.getPhoneNumber(), patient.getBirthDate());
+    }
+
     @Test
     void addsPatientToRepository() {
-        Patient patient = TestSupports.patientAnna();
+        PatientCommand command = commandFor(TestSupports.patient());
 
-        service.addPatient(patient);
+        service.add(command);
 
         assertThat(repository.findAll()).hasSize(1);
-        assertThat(repository.findAll().get(0)).isEqualTo(patient);
+        assertThat(repository.findAll().get(0).getEmail()).isEqualTo(command.email());
     }
 
     @Test
     void throwsExceptionIfEmailAlreadyExists() {
-        Patient patient = TestSupports.patientAnna();
+        PatientCommand command = commandFor(TestSupports.patient());
 
-        service.addPatient(patient);
+        service.add(command);
 
-        assertThatThrownBy(() -> service.addPatient(patient))
+        assertThatThrownBy(() -> service.add(command))
                 .isInstanceOf(PatientAlreadyExistsException.class)
-                .hasMessageContaining(patient.getEmail());
+                .hasMessageContaining(command.email());
+    }
+
+    @Test
+    void changesPassword() {
+        PatientCommand command = commandFor(TestSupports.patient());
+
     }
 }

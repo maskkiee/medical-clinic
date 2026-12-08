@@ -29,4 +29,8 @@ public class InMemoryPatientRepository implements PatientRepository {
         return List.copyOf(patients.values());
     }
 
+    @Override
+    public synchronized boolean delete(String email) {
+        return patients.remove(email) != null;
+    }
 }

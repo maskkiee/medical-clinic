@@ -6,27 +6,66 @@ import java.time.LocalDate;
 
 public class TestSupports {
 
-    public static Patient customPatient(String email, String password, String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthDate) {
-        return Patient.builder()
-                .email(email)
-                .password(password)
-                .idCardNo(idCardNo)
-                .firstName(firstName)
-                .lastName(lastName)
-                .phoneNumber(phoneNumber)
-                .birthDate(birthDate)
-                .build();
+    public static Patient patient() {
+        return patientBuilder().build();
     }
 
-    public static Patient patientAnna() {
-        return Patient.builder()
-                .email("anna.kowalska@example.com")
-                .password("Tajne#2026")
-                .idCardNo("ABC123456")
-                .firstName("Anna")
-                .lastName("Kowalska")
-                .phoneNumber("600100200")
-                .birthDate(LocalDate.of(1990, 5, 12))
-                .build();
+    public static PatientBuilder patientBuilder() {
+        return new PatientBuilder();
     }
+
+    public static final class PatientBuilder {
+
+        private String email = "anna.kowalska@example.com";
+        private String password = "Tajne#2026";
+        private String idCardNo = "ABC123456";
+        private String firstName = "Anna";
+        private String lastName = "Kowalska";
+        private String phoneNumber = "600100200";
+        private LocalDate birthDate = LocalDate.of(1990, 5, 12);
+
+        private PatientBuilder() {
+        }
+
+        public PatientBuilder email(String email) {
+            this.email = email;
+            return this;
+        }
+
+        public PatientBuilder password(String password) {
+            this.password = password;
+            return this;
+        }
+
+        public PatientBuilder idCardNo(String idCardNo) {
+            this.idCardNo = idCardNo;
+            return this;
+        }
+
+        public PatientBuilder firstName(String firstName) {
+            this.firstName = firstName;
+            return this;
+        }
+
+        public PatientBuilder lastName(String lastName) {
+            this.lastName = lastName;
+            return this;
+        }
+
+        public PatientBuilder phoneNumber(String phoneNumber) {
+            this.phoneNumber = phoneNumber;
+            return this;
+        }
+
+        public PatientBuilder birthDate(LocalDate birthDate) {
+            this.birthDate = birthDate;
+            return this;
+        }
+
+        public Patient build() {
+            return new Patient(email, password, idCardNo,
+                    firstName, lastName, phoneNumber, birthDate);
+        }
+    }
+
 }
