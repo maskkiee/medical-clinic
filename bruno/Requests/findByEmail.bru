@@ -1,0 +1,21 @@
+meta {
+  name: findByEmail
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/patients/anna.kowalska@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq  201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
