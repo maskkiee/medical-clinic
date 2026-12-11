@@ -1,0 +1,33 @@
+meta {
+  name: add
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/patients/anna.kowalska@example.com
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email": "anna.kowalska@example.com",
+    "password": "Tajne#2026",
+    "idCardNo": "ABC123456",
+    "firstName": "Anna",
+    "lastName": "Kowalska",
+    "phoneNumber": "600100200",
+    "birthDate": "1990-05-12"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
