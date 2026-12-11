@@ -43,7 +43,7 @@ public class PatientService {
 
     public Optional<PatientDto> update(String email, PatientCommand command) {
         return patientRepository.findByEmail(email).map(existing -> {
-            existing.changeProfile(command.idCardNo(), command.firstName(), command.lastName(),
+            existing.changeProfile(command.firstName(), command.lastName(),
                     command.phoneNumber(), command.birthDate());
             return patientMapper.toDto(patientRepository.save(existing));
         });

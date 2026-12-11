@@ -44,16 +44,14 @@ public class Patient {
         this.password = newPassword;
     }
 
-    public void changeProfile(String idCardNo, String firstName, String lastName,
+    public void changeProfile(String firstName, String lastName,
                               String phoneNumber, LocalDate birthDate) {
-            requireNonBlank(idCardNo, "idCardNo");
             requireNonBlank(firstName, "firstName");
             requireNonBlank(lastName, "lastName");
             requireNonBlank(phoneNumber, "phoneNumber");
             if (birthDate == null) {
                 throw new IllegalArgumentException("Birth date cannot be null");
             }
-        this.idCardNo = idCardNo;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phoneNumber = phoneNumber;

@@ -5,6 +5,7 @@ import com.github.maskkiee.medical_clinic.dto.PatientCommand;
 import com.github.maskkiee.medical_clinic.dto.PatientDto;
 import com.github.maskkiee.medical_clinic.exceptions.PatientAlreadyExistsException;
 import com.github.maskkiee.medical_clinic.service.PatientService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -34,21 +35,23 @@ public class PatientController {
     }
 
     @PostMapping
-    public ResponseEntity<PatientDto> add(@RequestBody PatientCommand command) {
+    public ResponseEntity<PatientDto> add(@Valid @RequestBody PatientCommand command) {
         PatientDto created = patientService.add(command);
         return ResponseEntity.created(URI.create("/patients/" + created.email()))
                 .body(created);
     }
 
     @PutMapping("/{email}")
-    public ResponseEntity<PatientDto> update(@PathVariable String email, @RequestBody PatientCommand command) {
+    public ResponseEntity<PatientDto> update(@PathVariable String email,
+                                             @Valid @RequestBody PatientCommand command) {
         return patientService.update(email, command)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PatchMapping("/{email}/password")
-    public ResponseEntity<PatientDto> changePassword(@PathVariable String email, @RequestBody ChangePasswordCommand command) {
+    public ResponseEntity<PatientDto> changePassword(@PathVariable String email,
+                                                     @Valid @RequestBody ChangePasswordCommand command) {
         return patientService.changePassword(email, command)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
