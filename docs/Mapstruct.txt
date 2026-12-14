@@ -1,0 +1,2 @@
+Mapstruct jest biblioteką Javy, która za pomocą adnotacji umożliwia w prosty sposób mapowanie obiektu jednego typu na drugi. Tworzy plik w katalogu target umożliwiający edycję mapowania w preferowany dla nas sposób.
+Wchodzi do projektu przez dependancy

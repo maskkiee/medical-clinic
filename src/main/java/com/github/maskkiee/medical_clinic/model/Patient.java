@@ -1,6 +1,7 @@
 package com.github.maskkiee.medical_clinic.model;
 
-import com.github.maskkiee.medical_clinic.exceptions.InvalidPasswordException;
+import com.github.maskkiee.medical_clinic.exceptions.MedicalClinicError;
+import com.github.maskkiee.medical_clinic.exceptions.MedicalClinicException;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -61,7 +62,8 @@ public class Patient {
     private static void requireValidPassword(String password) {
         boolean valid = password != null && !password.isBlank();
         if (!valid) {
-            throw new InvalidPasswordException(password);
+            throw new MedicalClinicException(MedicalClinicError.INVALID_PASSWORD,
+                    "Password cannot be blank");
         }
     }
 

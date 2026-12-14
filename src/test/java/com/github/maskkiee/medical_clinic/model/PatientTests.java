@@ -1,6 +1,5 @@
 package com.github.maskkiee.medical_clinic.model;
 
-import com.github.maskkiee.medical_clinic.exceptions.InvalidPasswordException;
 import com.github.maskkiee.medical_clinic.support.TestSupports;
 import org.junit.jupiter.api.Test;
 
@@ -23,12 +22,5 @@ public class PatientTests {
 //
 //        assertThat(patient.toString()).doesNotContain(patient.getPassword());
 //        assertThat(patient.toString()).doesNotContain(patient.getIdCardNo());
-//    }
-//
-//    @Test
-//    void rejectsBlankPassword() {
-//        assertThatThrownBy(() -> TestSupports.patientBuilder().password(" ").build())
-//                .isInstanceOf(InvalidPasswordException.class)
-//                .hasMessageContaining("Invalid password: ");
 //    }
 }

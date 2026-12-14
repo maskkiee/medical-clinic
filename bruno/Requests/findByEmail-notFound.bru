@@ -1,0 +1,21 @@
+meta {
+  name: findByEmail-notFound
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/patients/nieistniejacy@example.com
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

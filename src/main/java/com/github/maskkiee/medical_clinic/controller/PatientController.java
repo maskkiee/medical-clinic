@@ -3,7 +3,8 @@ package com.github.maskkiee.medical_clinic.controller;
 import com.github.maskkiee.medical_clinic.dto.ChangePasswordCommand;
 import com.github.maskkiee.medical_clinic.dto.PatientCommand;
 import com.github.maskkiee.medical_clinic.dto.PatientDto;
-import com.github.maskkiee.medical_clinic.exceptions.PatientAlreadyExistsException;
+import com.github.maskkiee.medical_clinic.exceptions.MedicalClinicError;
+import com.github.maskkiee.medical_clinic.exceptions.MedicalClinicException;
 import com.github.maskkiee.medical_clinic.service.PatientService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -28,10 +29,10 @@ public class PatientController {
     }
 
     @GetMapping("/{email}")
-    public ResponseEntity<PatientDto> findByEmail(@PathVariable String email) {
+    public PatientDto findByEmail(@PathVariable String email) {
         return patientService.findByEmail(email)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() -> new MedicalClinicException(MedicalClinicError.PATIENT_NOT_FOUND,
+                        "Patient not found"));
     }
 
     @PostMapping
@@ -42,30 +43,19 @@ public class PatientController {
     }
 
     @PutMapping("/{email}")
-    public ResponseEntity<PatientDto> update(@PathVariable String email,
-                                             @Valid @RequestBody PatientCommand command) {
-        return patientService.update(email, command)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public PatientDto update(@PathVariable String email, @Valid @RequestBody PatientCommand command) {
+        return patientService.update(email, command);
     }
 
     @PatchMapping("/{email}/password")
-    public ResponseEntity<PatientDto> changePassword(@PathVariable String email,
-                                                     @Valid @RequestBody ChangePasswordCommand command) {
-        return patientService.changePassword(email, command)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public PatientDto changePassword(@PathVariable String email,
+                                     @Valid @RequestBody ChangePasswordCommand command) {
+        return patientService.changePassword(email, command);
     }
 
     @DeleteMapping("/{email}")
-    public ResponseEntity<Void> delete(@PathVariable String email) {
-        return patientService.delete(email)
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.notFound().build();
-    }
-
-    @ExceptionHandler(PatientAlreadyExistsException.class)
-    public ResponseEntity<String> handleAlreadyExists(PatientAlreadyExistsException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable String email) {
+        patientService.delete(email);
     }
 }
