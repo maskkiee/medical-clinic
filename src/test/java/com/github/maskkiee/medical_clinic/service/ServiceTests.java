@@ -1,7 +1,6 @@
 package com.github.maskkiee.medical_clinic.service;
 
 import com.github.maskkiee.medical_clinic.dto.PatientCommand;
-import com.github.maskkiee.medical_clinic.exceptions.PatientAlreadyExistsException;
 import com.github.maskkiee.medical_clinic.mapper.PatientMapper;
 import com.github.maskkiee.medical_clinic.model.Patient;
 import com.github.maskkiee.medical_clinic.repository.InMemoryPatientRepository;
@@ -29,22 +28,5 @@ public class ServiceTests {
 //
 //        assertThat(repository.findAll()).hasSize(1);
 //        assertThat(repository.findAll().get(0).getEmail()).isEqualTo(command.email());
-//    }
-//
-//    @Test
-//    void throwsExceptionIfEmailAlreadyExists() {
-//        PatientCommand command = commandFor(TestSupports.patient());
-//
-//        service.add(command);
-//
-//        assertThatThrownBy(() -> service.add(command))
-//                .isInstanceOf(PatientAlreadyExistsException.class)
-//                .hasMessageContaining(command.email());
-//    }
-//
-//    @Test
-//    void changesPassword() {
-//        PatientCommand command = commandFor(TestSupports.patient());
-//
 //    }
 }
