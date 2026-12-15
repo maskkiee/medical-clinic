@@ -1,0 +1,33 @@
+meta {
+  name: add-invalid
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/patients
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "email": "zly-email",
+      "password": "",
+      "idCardNo": "ABC123456",
+      "firstName": "Anna",
+      "lastName": "Kowalska",
+      "phoneNumber": "600100200",
+      "birthDate": "1990-05-12"
+    }
+}
+
+assert {
+  res.status: eq 400
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
