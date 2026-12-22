@@ -57,8 +57,8 @@ public class PatientService {
     }
 
     public void delete(String email) {
-        requireByEmail(email);
-        patientRepository.delete(email);
+        Patient existing = requireByEmail(email);
+        patientRepository.delete(existing);
     }
 
     private Patient requireByEmail(String email) {

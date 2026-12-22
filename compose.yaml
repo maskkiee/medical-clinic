@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: medical-clinic-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: medicalclinic
+      POSTGRES_USER: medicalclinic
+      POSTGRES_PASSWORD: medicalclinic
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

@@ -2,21 +2,35 @@ package com.github.maskkiee.medical_clinic.model;
 
 import com.github.maskkiee.medical_clinic.exceptions.MedicalClinicError;
 import com.github.maskkiee.medical_clinic.exceptions.MedicalClinicException;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
 
 @Getter
 @ToString
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Entity
+@Table(name = "patients")
 public class Patient {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(unique = true, nullable = false)
     private String email;
     @ToString.Exclude
+    @Column(nullable = false)
     private String password;
     @ToString.Exclude
+    @Column(nullable = false)
     private String idCardNo;
+    @Column(nullable = false)
     private String firstName;
+    @Column(nullable = false)
     private String lastName;
+    @Column(nullable = false)
     private String phoneNumber;
+    @Column(nullable = false)
     private LocalDate birthDate;
 
     public Patient(String email, String password, String idCardNo,
